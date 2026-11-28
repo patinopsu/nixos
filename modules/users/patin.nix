@@ -8,18 +8,11 @@
     ];
 
     nixos = { lib, ... }: {
-      preservation.preserveAt."${host.settings.persistPath}".users.${user.name} = {
-        directories = [
-          ".ssh"
-          ".local/state"
-        ];
-      };
-
-      users.mutableUsers = false;
+      users.mutableUsers = true;
       users.users.${user.name} = {
         isNormalUser = true;
         description = "Patin Muangjan";
-	      initialPassword = lib.mkDefault "changeme";
+	      initialPassword = "changeme";
         extraGroups = ["wheel"];
       };
     };

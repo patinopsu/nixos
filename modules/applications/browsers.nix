@@ -1,12 +1,5 @@
 { inputs, ... }: {
   den.aspects.browsers = { host, user, ... }: {
-    nixos = {
-      preservation.preserveAt."${host.settings.persistPath}".users.${user.name} = {
-        directories = [
-          ".config/zen"
-        ];
-      };
-    };
     homeManager = {
       imports = [
         inputs.zen-browser.homeModules.twilight-official

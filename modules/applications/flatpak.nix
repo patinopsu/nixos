@@ -5,19 +5,6 @@
         inputs.nix-flatpak.nixosModules.nix-flatpak
       ];
 
-      preservation.preserveAt."${host.settings.persistPath}" = {
-        directories = [
-          "/var/lib/flatpak"
-        ];
-
-        users.${user.name} = {
-          directories = [
-            ".var/app"
-            ".local/share/flatpak"
-          ];
-        };
-      };
-
       services.flatpak.enable = true;
       services.flatpak.remotes = [
         {

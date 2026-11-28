@@ -1,10 +1,6 @@
 {
   den.aspects.tailscale = { host, ... }: {
     nixos = { config, ... }: {
-      preservation.preserveAt."${host.settings.persistPath}".directories = [
-        "/var/lib/tailscale"
-      ];
-
       networking.search = [ "cymric-reedfish.ts.net" ];
       networking.networkmanager = {
         unmanaged = [

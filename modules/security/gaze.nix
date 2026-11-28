@@ -5,13 +5,6 @@
         inputs.gaze.nixosModules.default
       ];
 
-      preservation.preserveAt."${host.settings.persistPath}" = {
-        directories = [
-          "/var/lib/gaze"
-          "/var/cache/gaze"
-        ];
-      };
-
       services.gaze = {
         enable = true;
         gui.enable = true;

@@ -2,7 +2,7 @@
   den.aspects.nix.nixos = {
     nix = {
       settings = {
-        trusted-users = [ "root" "@wheel" ];
+        trusted-users = [ "@wheel" ];
         auto-optimise-store = true;
         experimental-features = [ "nix-command" "flakes" ];
       };

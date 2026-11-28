@@ -1,10 +1,6 @@
 {
   den.aspects.virtualization = { host, user, ... }: {
     nixos = { pkgs, ... }: {
-      preservation.preserveAt."${host.settings.persistPath}".directories = [
-        "/var/lib/libvirt"
-      ];
-
       virtualisation.libvirtd.enable = true;
       virtualisation.libvirtd.qemu.swtpm.enable = true;
       networking.firewall.trustedInterfaces = [ "virbr0" ];

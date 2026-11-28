@@ -12,7 +12,6 @@
     includes = [
       # --- Core --- #
       den.aspects.boot
-      den.aspects.preservation
       den.aspects.network
       den.aspects.nix
       den.aspects.plasma
@@ -28,7 +27,7 @@
       den.aspects.hardening
       den.aspects.sudo
       den.aspects.secureboot
-      den.aspects.secrets
+      #den.aspects.secrets
 
       # --- Services --- #
       den.aspects.docker
@@ -40,10 +39,7 @@
       den.aspects.browsers
       den.aspects.zsh
       den.aspects.vscode
-      den.aspects.proton-pass-cli
       den.aspects.distrobox
-      den.aspects.syncthing
-      den.aspects.spotify
       den.aspects.gaming-meta
     ];
 
@@ -147,7 +143,7 @@
 
     homeManager = {
       xdg.userDirs = {
-        enable = true;
+        enable = false;
         documents = "/mnt/d/Documents";
         download = "/mnt/d/Downloads";
         projects = "/mnt/d/Projects";
