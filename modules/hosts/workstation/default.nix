@@ -78,17 +78,7 @@
       };
 
       fileSystems."/nix".neededForBoot = true;
-      fileSystems."/persistent".neededForBoot = true;
-
-      disko.devices.nodev = {
-        "/" = {
-          fsType = "tmpfs";
-          mountOptions = [
-            "size=25%"
-            "mode=755"
-          ];
-        };
-      };
+      fileSystems."/home".neededForBoot = true;
 
       disko.devices.disk.main = {
         device = "/dev/disk/by-id/nvme-HS-SSD-E3000_256G_30129830267";
