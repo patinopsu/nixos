@@ -58,10 +58,10 @@
       time.timeZone = "Asia/Bangkok";
       networking.hostName = "orion";
 
-      users.users.${user.name} = {
-        initialPassword = lib.mkForce null;
-        hashedPassword = lib.mkForce "$y$j9T$BWfm4DsBsMI5Z8SM8iXva/$6Xui8IISyL6xziExyxlCGnaAtE7oseJmYQILoq0Fby6";
-      };
+      #users.users.${user.name} = {
+      #  initialPassword = lib.mkForce null;
+      #  hashedPassword = lib.mkForce "$y$j9T$BWfm4DsBsMI5Z8SM8iXva/$6Xui8IISyL6xziExyxlCGnaAtE7oseJmYQILoq0Fby6";
+      #};
       hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
       fileSystems."/mnt/d" = {
@@ -114,7 +114,7 @@
             extraArgs = ["-f -L NixOS"];
 
             subvolumes = {
-              "/@persistent" = {
+              "/@" = {
                 mountOptions = [
                   "compress=zstd:1"
                   "ssd"
@@ -122,7 +122,7 @@
                   "discard=async"
                   "space_cache=v2"
                 ];
-                mountpoint = "/persistent";
+                mountpoint = "/";
               };
 
               "/@nix" = {
@@ -134,6 +134,28 @@
                   "space_cache=v2"
                 ];
                 mountpoint = "/nix";
+              };
+
+              "/@srv" = {
+                mountOptions = [
+                  "compress=zstd:1"
+                  "ssd"
+                  "noatime"
+                  "discard=async"
+                  "space_cache=v2"
+                ];
+                mountpoint = "/srv";
+              };
+
+              "/@home" = {
+                mountOptions = [
+                  "compress=zstd:1"
+                  "ssd"
+                  "noatime"
+                  "discard=async"
+                  "space_cache=v2"
+                ];
+                mountpoint = "/home";
               };
             };
           };
