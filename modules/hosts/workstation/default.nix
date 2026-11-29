@@ -25,6 +25,7 @@
       den.aspects.hardening
       den.aspects.sudo
       den.aspects.secureboot
+      den.aspects.ssh
       #den.aspects.secrets
 
       # --- Services --- #

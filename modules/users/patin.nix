@@ -12,7 +12,8 @@
         isNormalUser = true;
         description = "Patin Muangjan";
 	      initialPassword = "changeme";
-        extraGroups = ["wheel"];
+        extraGroups = [ "wheel" ];
+        openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAPcnQixOcSFDXb048kACJ9dqJzwTlFarJoj6vaEb9g7" ];
       };
     };
   };
