@@ -5,7 +5,6 @@
       den.aspects.i2c
       den.aspects.fonts
       den.aspects.stylix
-      den.aspects.input-method
       den.aspects.kitty
       den.aspects.mpv
     ];
@@ -16,7 +15,6 @@
 
       environment.systemPackages = with pkgs; [
         kwin-script-geometry-change
-        inputs.kwin-effects-better-blur-dx.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 
       environment.plasma6.excludePackages = with pkgs.kdePackages; [

@@ -1,13 +1,13 @@
 { inputs, den, ... }: {
 
-  den.hosts.x86_64-linux.workstation = {
+  den.hosts.x86_64-linux.orion = {
     users.patin = {};
     settings = {
       prettyName = "Workstation";
     };
   };
 
-  den.aspects.workstation = { user, ... }: {
+  den.aspects.orion = { user, ... }: {
     includes = [
       # --- Core --- #
       den.aspects.boot

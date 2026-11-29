@@ -1,5 +1,5 @@
 {
-  den.aspects.podman = { host, user, ... }: {
+  den.aspects.podman = {
     nixos = {
       virtualisation.podman = {
         enable = true;

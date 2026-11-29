@@ -1,5 +1,5 @@
 {
-  den.aspects.virtualization = { host, user, ... }: {
+  den.aspects.virtualization = {
     nixos = { pkgs, ... }: {
       virtualisation.libvirtd.enable = true;
       virtualisation.libvirtd.qemu.swtpm.enable = true;

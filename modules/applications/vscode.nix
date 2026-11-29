@@ -1,5 +1,5 @@
 {
-  den.aspects.vscode = { host, user, ... }: {
+  den.aspects.vscode = {
     nixos = { pkgs, ... }: {
       environment.systemPackages = [
         pkgs.nil
@@ -8,7 +8,7 @@
     };
 
     homeManager = {
-      programs.zed-editor.enable = true;
+      programs.vscode.enable = true;
     };
   };
 }

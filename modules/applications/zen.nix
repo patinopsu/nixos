@@ -1,22 +1,13 @@
 { inputs, ... }: {
-  den.aspects.browsers = { host, user, ... }: {
+  den.aspects.zen = { host, user, ... }: {
     homeManager = {
       imports = [
-        inputs.zen-browser.homeModules.twilight-official
+        inputs.zen-browser.homeModules.beta
       ];
-
-      xdg.mimeApps = {
-        enable = true;
-        defaultApplications = {
-          "x-scheme-handler/http" = [ "zen-twilight.desktop" ];
-          "x-scheme-handler/https" = [ "zen-twilight.desktop" ];
-          "x-scheme-handler/about" = [ "zen-twilight.desktop" ];
-          "x-scheme-handler/unknown" = [ "zen-twilight.desktop" ];
-        };
-      };
 
       programs.zen-browser = {
         enable = true;
+        setAsDefaultBrowser = true;
         policies = {
           AutofillAddressEnabled = true;
           AutofillCreditCardEnabled = false;
@@ -34,6 +25,7 @@
           sine.mods = [ "642854b5-88b4-4c40-b256-e035532109df" ];
         };
       };
+      
       stylix.targets.zen-browser.enable = false;
     };
   };

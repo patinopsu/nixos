@@ -1,5 +1,5 @@
 {
-  den.aspects.image-viewer = {
+  den.aspects.imv = {
     homeManager = {
       programs.imv.enable = true;
       xdg.mimeApps.defaultApplications = {
