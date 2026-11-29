@@ -4,6 +4,7 @@
     users.patin = {};
     settings = {
       prettyName = "Workstation";
+      aka = "Unsual Changes of Two";
     };
   };
 
@@ -97,7 +98,7 @@
             size = "100%";
             content = {
               type = "luks";
-              name = "cryptroot";
+              name = "twilight";
               settings = {
                 allowDiscards = true;
               };
