@@ -20,5 +20,26 @@
       den.aspects.git
       den.aspects.zsh
     ];
+
+    nixos = { pkgs, ... }:{
+      systemd.user.services.onepassword-ssh-agent = {
+        description = "1Password SSH Agent Bridge";
+        wantedBy = [ "default.target" ];
+
+        serviceConfig = {
+          # ตรวจสอบและสร้างโฟลเดอร์ ~/.1password ก่อนเริ่มโปรแกรม
+          ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/.1password";
+
+          # เรียกใช้ socat เพื่อเปิด Socket ที่ฝั่ง Linux และเชื่อมไปที่ Windows npiperelay
+          ExecStart = "${pkgs.socat}/bin/socat UNIX-LISTEN:%h/.1password/agent.sock,fork EXEC:\"/mnt/d/Programs/npiperelay.exe -ei -s //./pipe/openssh-ssh-agent\",nofork";
+          Restart = "always";
+          RestartSec = "2s";
+        };
+      };
+
+      environment.sessionVariables = {
+        SSH_AUTH_SOCK = "$HOME/.1password/agent.sock";
+      };
+    };
   };
 }
