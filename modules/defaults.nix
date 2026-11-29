@@ -1,4 +1,4 @@
-{ self, lib, inputs, ... }: {
+{ den, self, inputs, ... }: {
   imports = [
     inputs.den.flakeModules.dendritic
     inputs.flake-file.flakeModules.default
@@ -16,5 +16,9 @@
       home.stateVersion = "26.05";
     };
   };
-  den.schema.user.classes = [ "homeManager" ];
+
+  den.schema.user = {
+    classes = [ "user" "homeManager" ];
+    includes = [ den.batteries.host-aspects ];
+  };
 }

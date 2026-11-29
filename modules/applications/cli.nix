@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  den.aspects.zsh = { host, user, ... }: {
+  den.aspects.zsh = {
     homeManager = { pkgs, ... }: {
       imports = [
         inputs.nix-index-database.homeModules.default
@@ -41,11 +41,6 @@
         enableCompletion = true;
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
-
-        oh-my-zsh = {
-          enable = true;
-          plugins = [ "git" ];
-        };
 
         initContent = ''
           source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh

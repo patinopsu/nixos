@@ -1,15 +1,14 @@
 { den, ... }: {
-  den.aspects.patin = { host, user, ... }: {
+  den.aspects.patin = {
     includes = [
       den.batteries.define-user
       den.batteries.primary-user
-      den.batteries.host-aspects
       (den.batteries.user-shell "zsh")
     ];
 
-    nixos = { lib, ... }: {
+    nixos = {
       users.mutableUsers = true;
-      users.users.${user.name} = {
+      users.users.patin = {
         isNormalUser = true;
         description = "Patin Muangjan";
 	      initialPassword = "changeme";

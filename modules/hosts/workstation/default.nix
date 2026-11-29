@@ -3,7 +3,6 @@
   den.hosts.x86_64-linux.workstation = {
     users.patin = {};
     settings = {
-      persistPath = "/persistent";
       prettyName = "Workstation";
     };
   };
@@ -21,7 +20,6 @@
       den.aspects.intelgpu
       den.aspects.nvidia
       den.aspects.android
-      den.aspects.drawing-tablet
 
       # --- Security --- #
       den.aspects.hardening
@@ -30,7 +28,7 @@
       #den.aspects.secrets
 
       # --- Services --- #
-      den.aspects.docker
+      #den.aspects.docker
       den.aspects.tailscale
 
       # --- CLI / Programs --- #
@@ -58,10 +56,6 @@
       time.timeZone = "Asia/Bangkok";
       networking.hostName = "orion";
 
-      #users.users.${user.name} = {
-      #  initialPassword = lib.mkForce null;
-      #  hashedPassword = lib.mkForce "$y$j9T$BWfm4DsBsMI5Z8SM8iXva/$6Xui8IISyL6xziExyxlCGnaAtE7oseJmYQILoq0Fby6";
-      #};
       hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
       fileSystems."/mnt/d" = {
@@ -77,75 +71,95 @@
         ];
       };
 
+      fileSystems."/".neededForBoot = true;
       fileSystems."/nix".neededForBoot = true;
-      fileSystems."/home".neededForBoot = true;
 
       disko.devices.disk.main = {
         device = "/dev/disk/by-id/nvme-HS-SSD-E3000_256G_30129830267";
         type = "disk";
-        content.type = "gpt";
+        content = {
+          type = "gpt";
 
-        content.partitions.esp = {
-          name = "ESP";
-          size = "4G";
-          type = "EF00";
-          content = {
-            type = "filesystem";
-            format = "vfat";
-            mountpoint = "/boot";
+          partitions.esp = {
+            name = "ESP";
+            size = "4G";
+            type = "EF00";
+            content = {
+              type = "filesystem";
+              format = "vfat";
+              mountpoint = "/boot";
+            };
           };
-        };
 
-        content.partitions.root = {
-          name = "root";
-          size = "100%";
-          content = {
-            type = "btrfs";
-            extraArgs = ["-f -L NixOS"];
-
-            subvolumes = {
-              "/@" = {
-                mountOptions = [
-                  "compress=zstd:1"
-                  "ssd"
-                  "noatime"
-                  "discard=async"
-                  "space_cache=v2"
-                ];
-                mountpoint = "/";
+          partitions.root = {
+            name = "root";
+            size = "100%";
+            content = {
+              type = "luks";
+              name = "cryptroot";
+              settings = {
+                allowDiscards = true;
               };
 
-              "/@nix" = {
-                mountOptions = [
-                  "compress=zstd:1"
-                  "ssd"
-                  "noatime"
-                  "discard=async"
-                  "space_cache=v2"
-                ];
-                mountpoint = "/nix";
-              };
+              extraFormatArgs = [
+                "--type luks2"
+                "--cipher aes-xts-plain64"
+                "--key-size 512"
+                "--hash sha3-512"
+                "--iter-time 2000"
+                "--pbkdf argon2id"
+                "--sector-size 4096"
+              ];
 
-              "/@srv" = {
-                mountOptions = [
-                  "compress=zstd:1"
-                  "ssd"
-                  "noatime"
-                  "discard=async"
-                  "space_cache=v2"
-                ];
-                mountpoint = "/srv";
-              };
+              content = {
+                type = "btrfs";
+                extraArgs = [ "-f" "-L" "NixOS" ];
 
-              "/@home" = {
-                mountOptions = [
-                  "compress=zstd:1"
-                  "ssd"
-                  "noatime"
-                  "discard=async"
-                  "space_cache=v2"
-                ];
-                mountpoint = "/home";
+                subvolumes = {
+                  "/@" = {
+                    mountOptions = [
+                      "compress=zstd:1"
+                      "ssd"
+                      "noatime"
+                      "discard=async"
+                      "space_cache=v2"
+                    ];
+                    mountpoint = "/";
+                  };
+
+                  "/@nix" = {
+                    mountOptions = [
+                      "compress=zstd:1"
+                      "ssd"
+                      "noatime"
+                      "discard=async"
+                      "space_cache=v2"
+                    ];
+                    mountpoint = "/nix";
+                  };
+
+                  "/@srv" = {
+                    mountOptions = [
+                      "compress=zstd:1"
+                      "ssd"
+                      "noatime"
+                      "discard=async"
+                      "space_cache=v2"
+                    ];
+                    mountpoint = "/srv";
+                  };
+
+                  "/@home" = {
+                    mountOptions = [
+                      "compress=zstd:1"
+                      "ssd"
+                      "noatime"
+                      "discard=async"
+                      "space_cache=v2"
+                    ];
+                    mountpoint = "/home";
+                  };
+                };
               };
             };
           };
