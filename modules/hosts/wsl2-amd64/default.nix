@@ -12,6 +12,10 @@
       #den.aspects.network
       den.aspects.nix
 
+      # --- Security --- #
+      den.aspects.hardening
+      den.aspects.sudo
+
       # --- Services --- #
       den.aspects.podman
     ];

@@ -7,6 +7,7 @@
           Defaults passprompt="🔒password for %p: "
           Defaults badpass_message="❌Incorrect Password. Please try again."
         '';
+        execWheelOnly = true;
       };
     };
   };
