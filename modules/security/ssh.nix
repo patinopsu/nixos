@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  den.aspects.secureboot = {
+  den.aspects.ssh = {
     nixos = { lib, pkgs, ... }: {
       services.openssh = {
         enable = true;
