@@ -35,7 +35,7 @@
       # --- CLI / Programs --- #
       den.aspects.git
       den.aspects.flatpak
-      den.aspects.browsers
+      #den.aspects.browsers
       den.aspects.zsh
       den.aspects.vscode
       den.aspects.distrobox
