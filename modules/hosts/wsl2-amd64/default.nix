@@ -26,6 +26,7 @@
     ];
 
     nixos = { pkgs, ... }:{
+      boot.kernel.sysctl."net.core.bpf_jit_enable" = true;
       systemd.user.services.onepassword-ssh-agent = {
         description = "1Password SSH Agent Bridge";
         wantedBy = [ "default.target" ];
