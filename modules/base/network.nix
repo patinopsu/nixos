@@ -5,7 +5,7 @@
         networkmanager = {
           enable = true;
           dns = "none";
-          appendNameservers = lib.mkAfter [
+          appendNameservers = [
             "1.1.1.1"
           ];
         };
