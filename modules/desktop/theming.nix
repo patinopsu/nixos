@@ -7,7 +7,7 @@
 
       stylix = {
         enable = true;
-        autoEnable = true;
+        autoEnable = false;
         polarity = "dark";
         base16Scheme = "${self.outPath}/assets/color-palette.yaml";
 
