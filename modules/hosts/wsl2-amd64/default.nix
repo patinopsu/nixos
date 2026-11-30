@@ -14,6 +14,7 @@
       # --- Security --- #
       den.aspects.hardening
       den.aspects.sudo
+      den.aspects.ssh
 
       # --- Services --- #
       den.aspects.podman
