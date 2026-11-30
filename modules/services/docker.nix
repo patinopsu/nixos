@@ -1,18 +1,13 @@
 {
   den.aspects.podman = {
     nixos = {
-      virtualisation.podman = {
-        enable = true;
-        dockerCompat = true;
-        defaultNetwork.settings.dns_enabled = true;
-      };
 
-      users.groups.podman-svc = {};
-      users.users.podman-svc = {
+      users.users.dockeruser = {};
+      users.users.dockeruser  = {
         isSystemUser = true;
-        description = "Rootless Podman service user";
+        description = "Rootless Docker service user";
         group = "podman-svc";
-        home = "/srv/podman";
+        home = "/srv/docker";
         createHome = true;
         linger = true;
         subUidRanges = [ { startUid = 200000; count = 65536; } ];
