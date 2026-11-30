@@ -3,7 +3,6 @@
     includes = [
       den.aspects.i18n
       den.aspects.i2c
-      den.aspects.fonts
       den.aspects.stylix
       den.aspects.kitty
       den.aspects.mpv
