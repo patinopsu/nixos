@@ -38,6 +38,12 @@
         };
       };
 
+      environment.interactiveShellInit = ''
+        if [ -z "$SSH_AUTH_SOCK" ]; then
+          export SSH_AUTH_SOCK="/run/user/$(id -u)/wsl2-ssh-agent.sock"
+        fi
+      '';
+
       environment.systemPackages = with pkgs; [
 	      wget
       ];
