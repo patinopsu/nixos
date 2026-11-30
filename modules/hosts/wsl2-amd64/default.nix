@@ -8,7 +8,7 @@
   den.aspects.wsl2-amd64 = {
     includes = [
       # --- Core --- #
-      #den.aspects.network
+      den.aspects.network
       den.aspects.nix
 
       # --- Security --- #
