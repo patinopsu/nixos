@@ -44,6 +44,11 @@
         };
       };
 
+      environment.systemPackages = with pkgs; [
+	      wget
+      ];
+
+      programs.nix-ld.enable = true;
       environment.sessionVariables = {
         SSH_AUTH_SOCK = "$HOME/.1password/agent.sock";
       };
