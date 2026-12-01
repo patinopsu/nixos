@@ -59,10 +59,30 @@
 
       hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-      fileSystems."/mnt/d" = {
+      boot.initrd.luks.devices."weathering" = {
         device = "/dev/disk/by-id/ata-CT500BX500SSD1_2442E98FEBF5";
+        allowDiscards = true;
+      };
+
+      fileSystems."/mnt/weathering" = {
+        device = "/dev/mapper/weathering";
         fsType = "btrfs";
         options = [
+          "subvol=@"
+          "nofail"
+          "compress=zstd:1"
+          "ssd"
+          "noatime"
+          "discard=async"
+          "space_cache=v2"
+        ];
+      };
+
+      fileSystems."/srv/wtg" = {
+        device = "/dev/mapper/weathering";
+        fsType = "btrfs";
+        options = [
+          "subvol=@sys"
           "nofail"
           "compress=zstd:1"
           "ssd"
