@@ -14,7 +14,6 @@
           "rd.systemd.show_status=auto"
         ];
       };
-      stylix.targets.plymouth.enable = false;
     };
   };
 }
