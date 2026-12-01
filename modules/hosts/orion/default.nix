@@ -64,6 +64,9 @@
         allowDiscards = true;
       };
 
+      environment.systemPackages = with pkgs; [ wget ];
+      programs.nix-ld.enable = true;
+
       fileSystems."/mnt/weathering" = {
         device = "/dev/mapper/weathering";
         fsType = "btrfs";
