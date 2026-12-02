@@ -1,6 +1,6 @@
 { self, ... }: {
-  den.aspects.network = { host, ... }: {
-    nixos = { config, ... }: {
+  den.aspects.network = {
+    nixos = { pkgs, ... }: {
       networking = {
         networkmanager = {
           enable = true;
@@ -13,6 +13,10 @@
         firewall.enable = true;
         nftables.enable = true;
       };
+
+      environment.systemPackages = with pkgs; [
+        nftables
+      ];
     };
   };
 }
