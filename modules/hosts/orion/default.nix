@@ -30,7 +30,7 @@
       #den.aspects.secrets
 
       # --- Services --- #
-      #den.aspects.docker
+      den.aspects.docker
       den.aspects.tailscale
 
       # --- CLI / Programs --- #
