@@ -8,16 +8,13 @@
   den.aspects.wsl2-amd64 = {
     includes = [
       # --- Core --- #
-      den.aspects.network
       den.aspects.nix
+      den.aspects.network
 
       # --- Security --- #
-      den.aspects.hardening
-      den.aspects.sudo
       den.aspects.ssh
-
-      # --- Services --- #
-      den.aspects.podman
+      den.aspects.sudo
+      den.aspects.hardening
     ];
 
     provides.to-users.includes = [
