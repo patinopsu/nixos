@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "blip": "github:blip-net/nix",
     "den": "github:denful/den",
     "disko": "github:nix-community/disko",
     "flake-file": "github:vic/flake-file",
@@ -17,6 +18,15 @@
     "stylix": "github:nix-community/stylix",
     "vicinae": "github:vicinaehq/vicinae",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
+  },
+  "blip": {
+    "type": "github",
+    "owner": "blip-net",
+    "repo": "nix",
+    "rev": "8139dec7dd3be72ae5caefad69cc9eacd832fc99",
+    "narHash": "sha256-TbGJBPTQgjJBd7bTjnx2cdPwHs7xhhDxsPiMl5cJ1p8=",
+    "lastModified": 1793408108,
+    "public": true
   },
   "den": {
     "type": "github",
@@ -67,9 +77,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "877b0e8cbd1f7c53fd534578a9460ab82eb09cc8",
-    "narHash": "sha256-QDTtyrKurbst6a/21bVTcRs9Ag7zOe19q+78gf2pDMk=",
-    "lastModified": 1796197582,
+    "rev": "295f61acff826eaff102259e13a929d6d35bea12",
+    "narHash": "sha256-Z+u6dgTfVBXKv9xWGMzQif/OOcCyhJhVuqHYYIzYuA0=",
+    "lastModified": 1796206379,
     "public": true
   },
   "import-tree": {
