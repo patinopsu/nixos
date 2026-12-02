@@ -6,14 +6,14 @@
 
   den.default = {
     nixos = {
-      system.stateVersion = "26.05";
+      system.stateVersion = "27.05";
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
       home-manager.backupFileExtension = "backup-${toString self.lastModified}";
     };
 
     homeManager = {
-      home.stateVersion = "26.05";
+      home.stateVersion = "27.05";
     };
   };
 
