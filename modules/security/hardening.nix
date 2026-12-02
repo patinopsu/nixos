@@ -27,12 +27,12 @@
 
       boot.kernel.sysctl."kernel.kptr_restrict" = "2";
       boot.kernel.sysctl."net.core.bpf_jit_enable" = lib.mkDefault false;
-      boot.kernel.sysctl."kernel.ftrace_enabled" = false;
+      boot.kernel.sysctl."kernel.unprivileged_userns_clone" = 1;
       boot.kernel.sysctl."kernel.io_uring_disabled" = 2;
       boot.kernel.sysctl."net.ipv4.conf.all.log_martians" = true;
-      boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = "1";
+      boot.kernel.sysctl."net.ipv4.conf.all.rp_filter" = "2";
+      boot.kernel.sysctl."net.ipv4.conf.default.rp_filter" = "2";
       boot.kernel.sysctl."net.ipv4.conf.default.log_martians" = true;
-      boot.kernel.sysctl."net.ipv4.conf.default.rp_filter" = "1";
 
       boot.kernel.sysctl."net.ipv4.icmp_echo_ignore_broadcasts" = true;
       boot.kernel.sysctl."net.ipv4.conf.all.accept_redirects" = false;
