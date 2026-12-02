@@ -37,6 +37,7 @@
       den.aspects.git
       den.aspects.flatpak
       den.aspects.zsh
+      den.aspects.zen
       den.aspects.vscode
       den.aspects.distrobox
       den.aspects.gaming-meta
