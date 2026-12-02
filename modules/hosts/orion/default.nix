@@ -42,7 +42,7 @@
       den.aspects.gaming-meta
     ];
 
-    nixos = { config, lib, ... }: {
+    nixos = { config, lib, pkgs, ... }: {
       imports = [
         inputs.disko.nixosModules.disko
       ];
