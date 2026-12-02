@@ -7,18 +7,13 @@
   den.default = {
     nixos = {
       system.stateVersion = "27.05";
-      home-manager.useGlobalPkgs = true;
-      home-manager.useUserPackages = true;
-      home-manager.backupFileExtension = "backup-${toString self.lastModified}";
-    };
-
-    homeManager = {
-      home.stateVersion = "27.05";
     };
   };
 
-  den.schema.user = {
-    classes = [ "user" "homeManager" ];
-    includes = [ den.batteries.host-aspects ];
+  perSystem = { system, ... }: {
+    _module.args.pkgs = import inputs.nixpkgs {
+      inherit system;
+      config.allowUnfree = true;
+    };
   };
 }

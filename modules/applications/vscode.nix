@@ -4,11 +4,8 @@
       environment.systemPackages = [
         pkgs.nil
         pkgs.nixd
+        pkgs.vscode
       ];
-    };
-
-    homeManager = {
-      programs.vscode.enable = true;
     };
   };
 }

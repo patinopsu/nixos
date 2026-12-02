@@ -38,7 +38,6 @@
       den.aspects.flatpak
       den.aspects.onepassword
       den.aspects.blip
-      den.aspects.zsh
       den.aspects.zen
       den.aspects.vscode
       den.aspects.distrobox

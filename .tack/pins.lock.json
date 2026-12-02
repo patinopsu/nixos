@@ -17,6 +17,7 @@
     "sops-nix": "github:Mic92/sops-nix",
     "stylix": "github:nix-community/stylix",
     "vicinae": "github:vicinaehq/vicinae",
+    "wrapper-modules": "github:BirdeeHub/nix-wrapper-modules",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
   },
   "blip": {
@@ -170,6 +171,15 @@
     "rev": "ff0a1db48bb809abc696432a4f052da7a1a8ddb7",
     "narHash": "sha256-m3Bi+rk2IS0zSBxDXeLNTumaYJKDU7aPNL3ab3TPiWc=",
     "lastModified": 1796189561,
+    "public": true
+  },
+  "wrapper-modules": {
+    "type": "github",
+    "owner": "BirdeeHub",
+    "repo": "nix-wrapper-modules",
+    "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
+    "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
+    "lastModified": 1796137493,
     "public": true
   },
   "zen-browser": {
