@@ -1,4 +1,4 @@
-{ den, self, inputs, ... }: {
+{ lib, den, self, inputs, ... }: {
   imports = [
     inputs.den.flakeModules.dendritic
     inputs.flake-file.flakeModules.default
@@ -9,6 +9,8 @@
       system.stateVersion = "27.05";
     };
   };
+
+  den.schema.user.classes = lib.mkDefault [ "hjem" ];
 
   perSystem = { system, ... }: {
     _module.args.pkgs = import inputs.nixpkgs {

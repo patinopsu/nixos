@@ -6,7 +6,7 @@
     "flake-file": "github:vic/flake-file",
     "flake-parts": "github:hercules-ci/flake-parts",
     "gaze": "github:GunduLabs/gaze",
-    "home-manager": "github:nix-community/home-manager",
+    "hjem": "github:feel-co/hjem",
     "import-tree": "github:vic/import-tree",
     "lanzaboote": "github:nix-community/lanzaboote",
     "nix-flatpak": "github:gmodena/nix-flatpak",
@@ -74,13 +74,13 @@
     "lastModified": 1796074062,
     "public": true
   },
-  "home-manager": {
+  "hjem": {
     "type": "github",
-    "owner": "nix-community",
-    "repo": "home-manager",
-    "rev": "295f61acff826eaff102259e13a929d6d35bea12",
-    "narHash": "sha256-Z+u6dgTfVBXKv9xWGMzQif/OOcCyhJhVuqHYYIzYuA0=",
-    "lastModified": 1796206379,
+    "owner": "feel-co",
+    "repo": "hjem",
+    "rev": "ac916fbd74489f393eace13ad36e46c780cee273",
+    "narHash": "sha256-3baDGAqh9WHnXmWUvf/lAuwhY0+yIeNYvGhOcfUg7cw=",
+    "lastModified": 1796127263,
     "public": true
   },
   "import-tree": {

@@ -43,8 +43,8 @@ url = "github:nix-community/lanzaboote"
 [inputs.nixos-hardware]
 url = "github:NixOS/nixos-hardware"
 
-[inputs.home-manager]
-url = "github:nix-community/home-manager"
+[inputs.hjem]
+url = "github:feel-co/hjem"
 
 [inputs.stylix]
 url = "github:nix-community/stylix"
@@ -57,7 +57,6 @@ url = "github:Mic92/sops-nix"
 
 [inputs.zen-browser]
 url = "github:0xc000022070/zen-browser-flake"
-follows.home-manager = "home-manager"
 
 [inputs.blip]
 url = "github:blip-net/nix"
