@@ -13,6 +13,32 @@
       services.desktopManager.plasma6.enable = true;
 
       environment.systemPackages = with pkgs; [
+        (pkgs.stdenv.mkDerivation rec {
+          pname = "waywallen-kde";
+          version = "0.4.9";
+
+          src = pkgs.fetchurl {
+            url = "https://github.com/waywallen/waywallen-display/releases/download/v${version}/waywallen-kde-${version}-x86_64.zip";
+            hash = "sha256-Epy6SMrod03zB8Uh2lhi4UMPTDxxDgoACRIsu8/OYEk=";
+          };
+
+          nativeBuildInputs = [ pkgs.unzip ];
+
+          unpackPhase = ''
+            unzip $src -d source
+            cd source
+          '';
+
+          installPhase = ''
+            mkdir -p $out/share/plasma/wallpapers/org.waywallen.kde
+            cp -r * $out/share/plasma/wallpapers/
+
+            if [ -d "qml" ]; then
+              mkdir -p $out/lib/qt-6/qml
+              cp -r qml/* $out/lib/qt-6/qml/
+            fi
+          '';
+        })
         kwin-script-geometry-change
       ];
 
