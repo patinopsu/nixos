@@ -5,11 +5,11 @@
   ];
 
   den.default = {
-    nixos = {
-      system.stateVersion = "27.05";
-    };
+    includes = [ den.aspects.zsh ];
+    nixos = { system.stateVersion = "27.05"; };
   };
 
+  den.schema.host.includes = [ den.batteries.user-aspects ];
   den.schema.user.classes = lib.mkDefault [ "hjem" ];
 
   perSystem = { system, ... }: {
