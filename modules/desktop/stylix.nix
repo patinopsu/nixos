@@ -23,13 +23,6 @@
           applications = 0.80;
         };
 
-        icons = {
-          enable = true;
-          light = "Papirus-Light";
-          dark = "Papirus-Dark";
-          package = pkgs.papirus-icon-theme;
-        };
-
         cursor = {
           name = "WhiteSur-cursors";
           package = pkgs.whitesur-cursors;
