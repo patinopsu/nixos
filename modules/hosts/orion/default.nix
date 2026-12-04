@@ -51,7 +51,7 @@
 
       boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usb_storage" "usbhid" "sd_mod" ];
       boot.initrd.kernelModules = [ ];
-      boot.kernelModules = [ "kvm-intel" "ntsync" ];
+      boot.kernelModules = [ "kvm-intel" "ntsync" "uinput" ];
       boot.extraModulePackages = [ ];
 
       boot.kernelParams = [ "i915.enable_guc=3" "i915.enable_psr=0" "i915.enable_fbc=1" ];
@@ -70,6 +70,9 @@
         wget
         inputs.self.packages.${pkgs.system}.antra
       ];
+
+      hardware.uinput.enable = true;
+      hardware.opentabletdriver.enable = true;
       
       programs.nix-ld.enable = true;
 
