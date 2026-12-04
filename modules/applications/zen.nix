@@ -3,6 +3,19 @@
     nixos = { pkgs, ... }: {
       environment.systemPackages = [
         (inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta.override {
+          extraPolicies = {
+            AutofillAddressEnabled = true;
+            AutofillCreditCardEnabled = false;
+            DisableAppUpdate = true;
+            DisableFeedbackCommands = true;
+            DisableFirefoxStudies = true;
+            DisablePocket = true;
+            DisableTelemetry = true;
+            DontCheckDefaultBrowser = true;
+            NoDefaultBookmarks = true;
+            OfferToSaveLogins = false;
+          };
+
           nativeMessagingHosts = [
             pkgs._1password-gui
           ];
