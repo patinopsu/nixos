@@ -37,6 +37,7 @@
       den.aspects.git
       den.aspects.flatpak
       den.aspects.onepassword
+      den.aspects.discord
       den.aspects.blip
       den.aspects.zen
       den.aspects.vscode
