@@ -2,7 +2,7 @@
   den.aspects.stylix = {
     nixos = { pkgs, ... }: {
       imports = [ inputs.stylix.nixosModules.stylix ];
-
+      fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono];
       stylix = {
         enable = true;
         autoEnable = false;
@@ -12,8 +12,11 @@
 
         fonts = {
           monospace = {
-            name = "Iosevka Nerd Font Mono";
-            package = pkgs.nerd-fonts.iosevka;
+            name = "JetBrainsMono Nerd Font";
+          };
+          
+          sizes = {
+            terminal = 12;
           };
         };
 

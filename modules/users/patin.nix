@@ -6,7 +6,6 @@
     ];
 
     nixos = { pkgs, ... }: {
-      users.mutableUsers = true;
       users.users.patin = {
         isNormalUser = true;
         description = "Patin Muangjan";

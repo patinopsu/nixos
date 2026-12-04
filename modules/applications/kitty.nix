@@ -5,13 +5,16 @@
     };
   };
 
-  perSystem = { pkgs, lib, self', ... }: {
+  perSystem = { config, pkgs, ... }: {
     packages.wrappedKitty = inputs.wrapper-modules.wrappers.kitty.wrap {
       inherit pkgs;
       settings = {
         background_blur = "1";
         background_opacity = "0.7";
         window_margin_width = "10";
+
+        font_family = "JetBrainsMono Nerd Font";
+        font_size = 12;
 
         tab_bar_min_tabs = 1;
         tab_bar_edge = "bottom";

@@ -1,6 +1,6 @@
 { inputs, ... }: {
-  den.aspects.flatpak = { host, user, ... }: {
-    nixos = {
+  den.aspects.flatpak = {
+    nixos = { pkgs, ... }: {
       imports = [
         inputs.nix-flatpak.nixosModules.nix-flatpak
       ];
@@ -20,6 +20,18 @@
       services.flatpak.packages = [
         { appId = "io.github.kolunmi.Bazaar"; origin = "flathub"; }
       ];
+
+      fonts.fontDir.enable = true;
+      system.fsPackages = [ pkgs.bindfs ];
+      fileSystems."/usr/share/fonts" = {
+        device = "/run/current-system/sw/share/X11/fonts";
+        fsType = "fuse.bindfs";
+        options = [
+          "ro"
+          "x-gvfs-hide"
+          "resolve-symlinks"
+        ];
+      };
     };
   };
 }

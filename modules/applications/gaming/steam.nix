@@ -1,5 +1,5 @@
 {
-  den.aspects.steam = { host, user, ... }: {
+  den.aspects.steam = {
     nixos = {
       programs.steam = {
         enable = true;

@@ -1,5 +1,5 @@
 { inputs, den, ... }: {
-  den.aspects.plasma = { host, user, ... }: {
+  den.aspects.plasma = {
     includes = [
       den.aspects.i18n
       den.aspects.i2c
@@ -13,6 +13,8 @@
       services.desktopManager.plasma6.enable = true;
 
       environment.systemPackages = with pkgs; [
+        klassy
+        kwin-script-geometry-change
         (pkgs.stdenv.mkDerivation rec {
           pname = "waywallen-kde";
           version = "0.4.9";
@@ -39,7 +41,6 @@
             fi
           '';
         })
-        kwin-script-geometry-change
       ];
 
       environment.plasma6.excludePackages = with pkgs.kdePackages; [

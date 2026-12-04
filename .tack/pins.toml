@@ -9,6 +9,9 @@ url = "github:NixOS/nixpkgs/nixos-unstable"
 [inputs.nixos-wsl]
 url = "github:nix-community/NixOS-WSL/main"
 
+[inputs.nix-cachyos-kernel]
+url = "github:xddxdd/nix-cachyos-kernel/release"
+
 [inputs.den]
 url = "github:denful/den"
 
