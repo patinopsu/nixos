@@ -15,6 +15,7 @@
       environment.systemPackages = with pkgs; [
         klassy
         kwin-script-geometry-change
+        inputs.kwin-effects-better-blur-dx.packages.${pkgs.stdenv.hostPlatform.system}.default
         (pkgs.stdenv.mkDerivation rec {
           pname = "waywallen-kde";
           version = "0.4.9";

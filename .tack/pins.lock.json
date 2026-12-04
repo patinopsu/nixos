@@ -8,6 +8,7 @@
     "gaze": "github:GunduLabs/gaze",
     "hjem": "github:feel-co/hjem",
     "import-tree": "github:vic/import-tree",
+    "kwin-effects-better-blur-dx": "github:xarblu/kwin-effects-better-blur-dx",
     "lanzaboote": "github:nix-community/lanzaboote",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nix-flatpak": "github:gmodena/nix-flatpak",
@@ -91,6 +92,15 @@
     "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110,
+    "public": true
+  },
+  "kwin-effects-better-blur-dx": {
+    "type": "github",
+    "owner": "xarblu",
+    "repo": "kwin-effects-better-blur-dx",
+    "rev": "811bce88af12b15be01d1b388dc5174451450362",
+    "narHash": "sha256-CMRHJzMcdg3jxfi9yBo9xMmGnk2acqLewUHQp9xO+tg=",
+    "lastModified": 1791901967,
     "public": true
   },
   "lanzaboote": {

@@ -63,3 +63,6 @@ url = "github:0xc000022070/zen-browser-flake"
 
 [inputs.blip]
 url = "github:blip-net/nix"
+
+[inputs.kwin-effects-better-blur-dx]
+url = "github:xarblu/kwin-effects-better-blur-dx"
