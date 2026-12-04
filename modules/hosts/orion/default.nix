@@ -66,7 +66,11 @@
         allowDiscards = true;
       };
 
-      environment.systemPackages = with pkgs; [ wget ];
+      environment.systemPackages = with pkgs; [ 
+        wget
+        inputs.self.packages.${pkgs.system}.antra
+      ];
+      
       programs.nix-ld.enable = true;
 
       fileSystems."/mnt/weathering" = {
