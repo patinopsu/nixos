@@ -9,7 +9,8 @@
     nixos = { system.stateVersion = "27.05"; };
   };
 
-  den.schema.host.includes = [ den.batteries.mutual-provider den.batteries.host-aspects ];
+  den.schema.host.includes = [ den.batteries.host-aspects ];
+  den.migrations.user-host-content.acknowledged = true;
   den.schema.user.classes = lib.mkDefault [ "hjem" ];
 
   perSystem = { system, ... }: {

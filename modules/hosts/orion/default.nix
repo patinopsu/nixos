@@ -1,4 +1,4 @@
-{ inputs, den, ... }: {
+{ self, inputs, den, ... }: {
 
   den.hosts.x86_64-linux.orion = {
     users.patin = {};
@@ -8,7 +8,7 @@
     };
   };
 
-  den.aspects.orion = { user, ... }: {
+  den.aspects.orion = {
     includes = [
       # --- Core --- #
       den.aspects.boot
@@ -59,6 +59,15 @@
 
       time.timeZone = "Asia/Bangkok";
       networking.hostName = "orion";
+
+      users.users.patin = {
+        isNormalUser = true;
+        description = "Patin Muangjan";
+	      initialPassword = "changeme";
+        extraGroups = [ "wheel" ];
+        shell = self.packages.${pkgs.stdenv.hostPlatform.system}.wrappedZsh;
+        openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAPcnQixOcSFDXb048kACJ9dqJzwTlFarJoj6vaEb9g7" ];
+      };
 
       hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
