@@ -1,4 +1,4 @@
-{ inputs, den, ... }: {
+{ self, inputs, den, ... }: {
   den.hosts.x86_64-linux.wsl2-amd64 = {
     wsl.enable = true;
     users.patin = {};
