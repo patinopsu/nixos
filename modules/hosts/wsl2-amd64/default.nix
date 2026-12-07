@@ -15,11 +15,9 @@
       den.aspects.ssh
       den.aspects.sudo
       den.aspects.hardening
-    ];
 
-    provides.to-users.includes = [
+      # --- Applications --- #
       den.aspects.git
-      den.aspects.zsh
     ];
 
     nixos = { pkgs, ... }:{
