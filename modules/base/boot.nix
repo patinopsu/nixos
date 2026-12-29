@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   den.aspects.boot = {
     nixos = { pkgs, lib, ... }: {
       boot.loader.timeout = 0;
@@ -13,8 +13,11 @@
       nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
       boot.kernelPackages = lib.mkDefault pkgs.cachyosKernels.linuxPackages-cachyos-hardened;
       
+      # Comment above parameter to install NixOS (If you don't, you will have a wait for a while for kernel to install)
+      # boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+      
       nix.settings = {
-        substituters = [
+        extra-substituters = [
         "https://cache.xinux.uz"
         "https://cache.lantian.pub/lantian"
         ];
