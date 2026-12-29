@@ -122,15 +122,14 @@
         content = {
           type = "luks";
           name = "crypted";
-          extraFormatArgs = [ "--sector-size" "4096" ];
-          extraOpenArgs = [
-              "--type luks2"
-              "--cipher aes-xts-plain64"
-              "--key-size 512"
-              "--hash sha3-512"
-              "--iter-time 2000"
-              "--pbkdf argon2id"
-              "--sector-size 4096"
+          extraFormatArgs = [
+            "--type luks2"
+            "--cipher aes-xts-plain64"
+            "--key-size 512"
+            "--hash sha3-512"
+            "--iter-time 2000"
+            "--pbkdf argon2id"
+            "--sector-size 4096"
           ];
           settings = {
             allowDiscards = true;
@@ -188,7 +187,7 @@
         size = "100%FREE";
         content = {
           type = "btrfs";
-          extraArgs = [ "-f -L Isaki" ];
+          extraArgs = [ "-f" "-L" "Isaki Magari" ];
           subvolumes = {
             "/@" = {
               mountpoint = "/mnt/magari";
