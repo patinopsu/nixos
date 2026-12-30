@@ -209,17 +209,5 @@
         };
       };
     };
-
-    homeManager = {
-      xdg.userDirs = {
-        enable = false;
-        documents = "/mnt/d/Documents";
-        download = "/mnt/d/Downloads";
-        projects = "/mnt/d/Projects";
-        pictures = "/mnt/d/Pictures";
-        videos = "/mnt/d/Videos";
-        music = "/mnt/d/Music";
-      };
-    };
   };
 }
