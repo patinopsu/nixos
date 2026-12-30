@@ -100,11 +100,11 @@
         ];
       };
 
-      fileSystems."/srv/ctbx500" = {
+      fileSystems."/srv/extd1" = {
         device = "/dev/mapper/miyamizu";
         fsType = "btrfs";
         options = [
-          "subvol=@"
+          "subvol=@srv"
           "nofail"
           "compress=zstd:1"
           "ssd"
