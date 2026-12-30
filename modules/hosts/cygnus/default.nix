@@ -35,7 +35,7 @@
     nixos = { config, lib, pkgs, user, ... }: {
       imports = [
         inputs.disko.nixosModules.disko
-        #inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t14-intel-gen1
+        # inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t14-intel-gen1
       ];
 
       services.upower.enable = true;
