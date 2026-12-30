@@ -79,6 +79,7 @@
 
       hardware.enableAllFirmware = true;
       hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+      services.hardware.bolt.enable = true;
 
       time.timeZone = "Asia/Bangkok";
       networking.hostName = "cygnus";
@@ -86,12 +87,14 @@
       boot.lanzaboote.configurationLimit = 8;
       boot.lanzaboote.measuredBoot = {
         enable = true;
-        pcrs = [ 0 7 ];
+        pcrs = [ 0 4 7 ];
       };
 
       swapDevices = [
         {
           device = "/swap/swapfile";
+          size = 8192;
+          priority = 10;
         }
       ];
     
@@ -143,12 +146,12 @@
 
       disko.devices.lvm_vg.pool.type = "lvm_vg";
       disko.devices.lvm_vg.pool.lvs.sys = {
-        size = "200G";
+        size = "128G";
         content = {
           type = "btrfs";
           extraArgs = [ "-f -L NixOS" ];
           subvolumes = {
-            "/@root" = {
+            "/@" = {
               mountpoint = "/";
               mountOptions = [
                 "compress=zstd:1"
@@ -183,15 +186,41 @@
         };
       };
 
-      disko.devices.lvm_vg.pool.lvs.data = {
+      disko.devices.lvm_vg.pool.lvs.magari = {
         size = "100%FREE";
         content = {
           type = "btrfs";
-          extraArgs = [ "-f" "-L" "Isaki Magari" ];
+          extraArgs = [ "-f" "-L" "'Isaki Magari'" ];
           subvolumes = {
             "/@" = {
               mountpoint = "/mnt/magari";
-              mountOptions = [ "compress=zstd:1" "noatime" ];
+              mountOptions = [
+                "compress=zstd:1"
+                "ssd"
+                "noatime"
+                "discard=async"
+                "space_cache=v2"
+              ];
+            };
+            "/@home" = {
+              mountpoint = "/home";
+              mountOptions = [
+                "compress=zstd:1"
+                "ssd"
+                "noatime"
+                "discard=async"
+                "space_cache=v2"
+              ];
+            };
+            "/@srv" = {
+              mountpoint = "/srv";
+              mountOptions = [
+                "compress=zstd:1"
+                "ssd"
+                "noatime"
+                "discard=async"
+                "space_cache=v2"
+              ];
             };
           };
         };
