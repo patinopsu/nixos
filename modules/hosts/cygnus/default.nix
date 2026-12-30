@@ -84,7 +84,7 @@
       time.timeZone = "Asia/Bangkok";
       networking.hostName = "cygnus";
 
-      boot.lanzaboote.configurationLimit = 8;
+      boot.lanzaboote.configurationLimit = 4;
       boot.lanzaboote.measuredBoot = {
         enable = true;
         pcrs = [ 0 4 7 ];
