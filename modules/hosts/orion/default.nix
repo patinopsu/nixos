@@ -71,7 +71,7 @@
 
       hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-      boot.initrd.luks.devices."weathering" = {
+      boot.initrd.luks.devices."miyamizu" = {
         device = "/dev/disk/by-id/ata-CT500BX500SSD1_2442E98FEBF5";
         allowDiscards = true;
       };
@@ -86,8 +86,8 @@
       
       programs.nix-ld.enable = true;
 
-      fileSystems."/mnt/weathering" = {
-        device = "/dev/mapper/weathering";
+      fileSystems."/mnt/miyamizu" = {
+        device = "/dev/mapper/miyamizu";
         fsType = "btrfs";
         options = [
           "subvol=@"
@@ -100,11 +100,11 @@
         ];
       };
 
-      fileSystems."/srv/wtg" = {
-        device = "/dev/mapper/weathering";
+      fileSystems."/srv/ctbx500" = {
+        device = "/dev/mapper/miyamizu";
         fsType = "btrfs";
         options = [
-          "subvol=@sys"
+          "subvol=@"
           "nofail"
           "compress=zstd:1"
           "ssd"
